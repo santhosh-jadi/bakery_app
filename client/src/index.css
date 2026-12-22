@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream-soft text-bakery-charcoal font-sans;
+  }
+  h1, h2, h3 {
+    @apply font-display text-cocoa;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-bakery-orange;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-cocoa px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-cocoa-dark focus:outline-none focus:ring-2 focus:ring-bakery-orange/50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-bakery-orange px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-bakery-orange-dark focus:outline-none focus:ring-2 focus:ring-bakery-orange/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-cocoa/15 bg-cream px-5 py-2.5 text-sm font-semibold text-cocoa transition hover:bg-cream-deep focus:outline-none focus:ring-2 focus:ring-cocoa/20 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .card {
+    @apply rounded-2xl border border-cocoa/10 bg-white shadow-soft;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-cocoa/20 bg-white px-3.5 py-2.5 text-sm text-bakery-charcoal placeholder:text-bakery-charcoal/40 focus:border-bakery-orange focus:outline-none focus:ring-2 focus:ring-bakery-orange/20;
+  }
+  .label-text {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-cocoa/80;
+  }
+}
